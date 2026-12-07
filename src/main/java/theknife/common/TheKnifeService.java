@@ -2,6 +2,7 @@ package theknife.common;
 
 import java.rmi.Remote;
 import java.rmi.RemoteException;
+import java.util.List;
 
 public interface TheKnifeService extends Remote {
 
@@ -11,4 +12,12 @@ public interface TheKnifeService extends Remote {
             String ruolo) throws RemoteException;
 
     boolean validaDomicilio(String domicilio) throws RemoteException;
+
+    boolean impostaPosizioneGuest(String indirizzo) throws RemoteException;
+
+    List<String> elencoCitta() throws RemoteException;
+
+    List<Ristorante> cercaRistorante(String citta, String cucina, Integer fasciaPrezzo, Boolean delivery,
+            Boolean prenotazione, Integer stelleMin, Integer idUtente, Integer raggioKm, int pagina)
+            throws RemoteException;
 }
