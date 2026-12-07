@@ -3,8 +3,6 @@ package theknife.server;
 import theknife.common.TheKnifeService;
 import theknife.common.TheKnifeServiceFactory;
 import java.rmi.RemoteException;
-import java.rmi.registry.LocateRegistry;
-import java.rmi.registry.Registry;
 import java.rmi.server.UnicastRemoteObject;
 
 public class TheKnifeServiceFactoryImpl extends UnicastRemoteObject implements TheKnifeServiceFactory {
