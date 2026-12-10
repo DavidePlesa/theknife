@@ -163,7 +163,7 @@ public class MainController {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("HomeView.fxml"));
             Parent root = loader.load();
             HomeController controller = loader.getController();
-            controller.init(utente);
+            controller.init(utente, null);
             SceneManager.cambiaView(usernameField, root, "TheKnife - Home");
         } catch (Exception e) {
             mostraErrore("Errore nel caricamento della home.", false, false);

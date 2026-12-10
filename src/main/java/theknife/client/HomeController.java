@@ -18,25 +18,42 @@ public class HomeController {
     private static final int PAGE_SIZE = 10;
     private static final int COLONNE_GRIGLIA = 3;
 
-    @FXML private Label benvenutoLabel;
-    @FXML private Label inizialeLabel;
+    @FXML
+    private Label benvenutoLabel;
+    @FXML
+    private Label inizialeLabel;
 
-    @FXML private ComboBox<String> comboCucina;
-    @FXML private ComboBox<String> comboCitta;
-    @FXML private ComboBox<String> comboPrezzo;
-    @FXML private Spinner<Integer> spinnerValutazione;
-    @FXML private CheckBox checkDelivery;
-    @FXML private CheckBox checkPrenotazione;
-    @FXML private Slider sliderRaggio;
-    @FXML private Label raggioValore;
-    @FXML private Button btnLogout;
+    @FXML
+    private ComboBox<String> comboCucina;
+    @FXML
+    private ComboBox<String> comboCitta;
+    @FXML
+    private ComboBox<String> comboPrezzo;
+    @FXML
+    private Spinner<Integer> spinnerValutazione;
+    @FXML
+    private CheckBox checkDelivery;
+    @FXML
+    private CheckBox checkPrenotazione;
+    @FXML
+    private Slider sliderRaggio;
+    @FXML
+    private Label raggioValore;
+    @FXML
+    private Button btnLogout;
 
-    @FXML private Label titoloRistoranti;
-    @FXML private Label labelRisultati;
-    @FXML private GridPane gridPane;
-    @FXML private Button btnPrev;
-    @FXML private Button btnNext;
-    @FXML private Label labelPagina;
+    @FXML
+    private Label titoloRistoranti;
+    @FXML
+    private Label labelRisultati;
+    @FXML
+    private GridPane gridPane;
+    @FXML
+    private Button btnPrev;
+    @FXML
+    private Button btnNext;
+    @FXML
+    private Label labelPagina;
 
     private Utente utente;
     private int paginaCorrente = 1;
@@ -45,8 +62,11 @@ public class HomeController {
     private final List<String> tutteLeCitta = new ArrayList<>();
     private boolean aggiornandoCitta = false;
 
-    public void init(Utente utente) {
+    private double[] posizioneGuest;
+
+    public void init(Utente utente, double[] posizioneGuest) {
         this.utente = utente;
+        this.posizioneGuest = posizioneGuest;
 
         if (utente != null) {
             benvenutoLabel.setText(utente.getNome() + "!");
@@ -72,16 +92,19 @@ public class HomeController {
             spinnerValutazione.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(0, 5, 0));
         }
 
-        /* TO-DO: implementare filtro per fascia di prezzo
-        comboPrezzo.getItems().addAll("Tutti", "$", "$$", "$$$", "$$$$");
-        comboPrezzo.setValue("Tutti");
-        */
-       
+        /*
+         * TO-DO: implementare filtro per fascia di prezzo
+         * comboPrezzo.getItems().addAll("Tutti", "$", "$$", "$$$", "$$$$");
+         * comboPrezzo.setValue("Tutti");
+         */
+
         comboCitta.getEditor().textProperty().addListener(new ChangeListener<String>() {
             @Override
             public void changed(ObservableValue<? extends String> obs, String vecchio, String nuovo) {
-                if (aggiornandoCitta) return;
-                if (nuovo != null && nuovo.equals(comboCitta.getValue())) return;
+                if (aggiornandoCitta)
+                    return;
+                if (nuovo != null && nuovo.equals(comboCitta.getValue()))
+                    return;
 
                 String filtro = (nuovo == null) ? "" : nuovo.trim().toLowerCase();
                 List<String> filtrate = new ArrayList<>();
@@ -131,27 +154,27 @@ public class HomeController {
 
     private void caricaCitta() {
         GestoreRichieste.getInstance().exec(
-            new Operazione<List<String>>() {
-                @Override
-                public List<String> esegui() throws Exception {
-                    return GestoreRichieste.getInstance().getService().elencoCitta();
-                }
-            },
-            new Esito<List<String>>() {
-                @Override
-                public void successo(List<String> citta) {
-                    tutteLeCitta.clear();
-                    if (citta != null) {
-                        tutteLeCitta.addAll(citta);
+                new Operazione<List<String>>() {
+                    @Override
+                    public List<String> esegui() throws Exception {
+                        return GestoreRichieste.getInstance().getService().elencoCitta();
                     }
-                    comboCitta.getItems().setAll(tutteLeCitta);
-                }
+                },
+                new Esito<List<String>>() {
+                    @Override
+                    public void successo(List<String> citta) {
+                        tutteLeCitta.clear();
+                        if (citta != null) {
+                            tutteLeCitta.addAll(citta);
+                        }
+                        comboCitta.getItems().setAll(tutteLeCitta);
+                    }
 
-                @Override
-                public void errore(Exception e) {
-                    e.printStackTrace();
-                }
-            });
+                    @Override
+                    public void errore(Exception e) {
+                        e.printStackTrace();
+                    }
+                });
     }
 
     private void caricaRistoranti() {
@@ -160,9 +183,10 @@ public class HomeController {
         final Boolean delivery = checkDelivery.isSelected() ? Boolean.TRUE : null;
         final Boolean prenotazione = checkPrenotazione.isSelected() ? Boolean.TRUE : null;
 
-        //FIltro prezzo da implementare
+        // FIltro prezzo da implementare
         String prezzo = comboPrezzo.getValue();
-        final Integer fasciaPrezzo = (prezzo == null || prezzo.equals("Tutti")) ? null : Integer.valueOf(prezzo.length());
+        final Integer fasciaPrezzo = (prezzo == null || prezzo.equals("Tutti")) ? null
+                : Integer.valueOf(prezzo.length());
 
         Integer valStelle = spinnerValutazione.getValue();
         final Integer stelleMin = (valStelle != null && valStelle > 0) ? valStelle : null;
@@ -170,6 +194,8 @@ public class HomeController {
         final Integer idUtente = (citta == null && utente != null) ? Integer.valueOf(utente.getId()) : null;
 
         final Integer raggioKm = Integer.valueOf((int) sliderRaggio.getValue());
+
+        final double[] guest = posizioneGuest;
 
         titoloRistoranti.setText(citta != null
                 ? "Ristoranti entro " + raggioKm + " km da " + citta
@@ -183,29 +209,31 @@ public class HomeController {
         btnNext.setDisable(true);
 
         GestoreRichieste.getInstance().exec(
-            new Operazione<List<Ristorante>>() {
-                @Override
-                public List<Ristorante> esegui() throws Exception {
-                    return GestoreRichieste.getInstance().getService().cercaRistorante(
-                            citta, cucina, fasciaPrezzo, delivery, prenotazione, stelleMin,
-                            idUtente, raggioKm, pagina);
-                }
-            },
-            new Esito<List<Ristorante>>() {
-                @Override
-                public void successo(List<Ristorante> risultato) {
-                    if (idRichiesta != numeroRichiesta) return;
-                    aggiornaGriglia(risultato);
-                }
+                new Operazione<List<Ristorante>>() {
+                    @Override
+                    public List<Ristorante> esegui() throws Exception {
+                        return GestoreRichieste.getInstance().getService().cercaRistorante(
+                                citta, cucina, fasciaPrezzo, delivery, prenotazione, stelleMin,
+                                idUtente, guest, raggioKm, pagina);
+                    }
+                },
+                new Esito<List<Ristorante>>() {
+                    @Override
+                    public void successo(List<Ristorante> risultato) {
+                        if (idRichiesta != numeroRichiesta)
+                            return;
+                        aggiornaGriglia(risultato);
+                    }
 
-                @Override
-                public void errore(Exception e) {
-                    if (idRichiesta != numeroRichiesta) return;
-                    e.printStackTrace();
-                    labelRisultati.setText("Errore di connessione al server.");
-                    btnPrev.setDisable(paginaCorrente <= 1);
-                }
-            });
+                    @Override
+                    public void errore(Exception e) {
+                        if (idRichiesta != numeroRichiesta)
+                            return;
+                        e.printStackTrace();
+                        labelRisultati.setText("Errore di connessione al server.");
+                        btnPrev.setDisable(paginaCorrente <= 1);
+                    }
+                });
     }
 
     private void aggiornaGriglia(List<Ristorante> ristoranti) {

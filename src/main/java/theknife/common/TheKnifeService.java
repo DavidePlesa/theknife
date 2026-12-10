@@ -6,18 +6,18 @@ import java.util.List;
 
 public interface TheKnifeService extends Remote {
 
-    Utente login(String username, String passwordCifrata) throws RemoteException;
-    
-    boolean registrazione(String nome, String cognome, String username, String passwordCifrata, String luogoDomicilio,
-            String ruolo) throws RemoteException;
+        Utente login(String username, String passwordCifrata) throws RemoteException;
 
-    boolean validaDomicilio(String domicilio) throws RemoteException;
+        boolean registrazione(String nome, String cognome, String username, String passwordCifrata,
+                        String luogoDomicilio, String ruolo) throws RemoteException;
 
-    boolean impostaPosizioneGuest(String indirizzo) throws RemoteException;
+        boolean validaDomicilio(String domicilio) throws RemoteException;
 
-    List<String> elencoCitta() throws RemoteException;
+        double[] geolocalizza(String indirizzo) throws RemoteException;
 
-    List<Ristorante> cercaRistorante(String citta, String cucina, Integer fasciaPrezzo, Boolean delivery,
-            Boolean prenotazione, Integer stelleMin, Integer idUtente, Integer raggioKm, int pagina)
-            throws RemoteException;
+        List<String> elencoCitta() throws RemoteException;
+
+        List<Ristorante> cercaRistorante(String citta, String cucina, Integer fasciaPrezzo, Boolean delivery,
+                        Boolean prenotazione, Integer stelleMin, Integer idUtente, double[] posizioneGuest,
+                        Integer raggioKm, int pagina) throws RemoteException;
 }

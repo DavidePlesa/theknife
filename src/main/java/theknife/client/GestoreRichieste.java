@@ -2,7 +2,6 @@ package theknife.client;
 
 import javafx.application.Platform;
 import theknife.common.TheKnifeService;
-import theknife.common.TheKnifeServiceFactory;
 
 import java.rmi.RemoteException;
 import java.rmi.registry.LocateRegistry;
@@ -23,8 +22,7 @@ public final class GestoreRichieste {
     public synchronized TheKnifeService getService() throws Exception {
         if (servizio == null) {
             Registry registry = LocateRegistry.getRegistry("localhost", 1099);
-            TheKnifeServiceFactory factory = (TheKnifeServiceFactory) registry.lookup("TheKnifeFactory");
-            servizio = factory.getService();
+            servizio = (TheKnifeService) registry.lookup("TheKnifeService");
         }
         return servizio;
     }
