@@ -1,3 +1,4 @@
+C:\Users\Manto\Desktop\theknife\src\main\java\theknife\client\AddressController.java
 C:\Users\Manto\Desktop\theknife\src\main\java\theknife\client\Client.java
 C:\Users\Manto\Desktop\theknife\src\main\java\theknife\client\Esito.java
 C:\Users\Manto\Desktop\theknife\src\main\java\theknife\client\GestoreRichieste.java
@@ -5,14 +6,14 @@ C:\Users\Manto\Desktop\theknife\src\main\java\theknife\client\HomeController.jav
 C:\Users\Manto\Desktop\theknife\src\main\java\theknife\client\MainController.java
 C:\Users\Manto\Desktop\theknife\src\main\java\theknife\client\Operazione.java
 C:\Users\Manto\Desktop\theknife\src\main\java\theknife\client\RegisterController.java
+C:\Users\Manto\Desktop\theknife\src\main\java\theknife\client\RestaurantCardController.java
 C:\Users\Manto\Desktop\theknife\src\main\java\theknife\client\SceneManager.java
 C:\Users\Manto\Desktop\theknife\src\main\java\theknife\common\Recensione.java
 C:\Users\Manto\Desktop\theknife\src\main\java\theknife\common\Ristorante.java
 C:\Users\Manto\Desktop\theknife\src\main\java\theknife\common\TheKnifeService.java
-C:\Users\Manto\Desktop\theknife\src\main\java\theknife\common\TheKnifeServiceFactory.java
 C:\Users\Manto\Desktop\theknife\src\main\java\theknife\common\Utente.java
 C:\Users\Manto\Desktop\theknife\src\main\java\theknife\server\DBManager.java
 C:\Users\Manto\Desktop\theknife\src\main\java\theknife\server\GeoTheKnife.java
-C:\Users\Manto\Desktop\theknife\src\main\java\theknife\server\TheKnifeServiceFactoryImpl.java
+C:\Users\Manto\Desktop\theknife\src\main\java\theknife\server\RistoranteDAO.java
 C:\Users\Manto\Desktop\theknife\src\main\java\theknife\server\TheKnifeServiceImpl.java
 C:\Users\Manto\Desktop\theknife\src\main\java\theknife\server\UtenteDAO.java

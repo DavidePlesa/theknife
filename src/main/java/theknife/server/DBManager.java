@@ -9,7 +9,7 @@ public class DBManager {
     private String password;
 
     public DBManager() {
-        this.url = "jdbc:postgresql://localhost:5433/theknife";
+        this.url = "jdbc:postgresql://localhost:5432/theknife";
         this.user = "postgres";
         this.password = "admin";
     }
