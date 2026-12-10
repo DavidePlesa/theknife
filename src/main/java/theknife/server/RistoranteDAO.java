@@ -20,9 +20,8 @@ public class RistoranteDAO {
               WHERE rc.id_ristorante = r.id) AS tipo_cucina
             """;
 
-    private static final String DISTANZA_KM =
-            "sqrt(power((l.latitudine - ?) * 111.0, 2) "
-          + "+ power((l.longitudine - ?) * 111.0 * cos(radians(?)), 2))";
+    private static final String DISTANZA_KM = "sqrt(power((l.latitudine - ?) * 111.0, 2) "
+            + "+ power((l.longitudine - ?) * 111.0 * cos(radians(?)), 2))";
 
     public RistoranteDAO(DBManager dbManager) {
         this.dbManager = dbManager;
@@ -38,6 +37,18 @@ public class RistoranteDAO {
                 citta.add(rs.getString(1));
         }
         return citta;
+    }
+
+    public List<String> elencoCucine() throws SQLException {
+        List<String> cucine = new ArrayList<>();
+        String query = "SELECT DISTINCT TRIM(nome) AS nome FROM tipicucina WHERE nome IS NOT NULL AND TRIM(nome) <> '' ORDER BY nome";
+        try (Connection conn = dbManager.getConnection();
+                PreparedStatement pstmt = conn.prepareStatement(query);
+                ResultSet rs = pstmt.executeQuery()) {
+            while (rs.next())
+                cucine.add(rs.getString(1));
+        }
+        return cucine;
     }
 
     public List<Ristorante> cerca(String citta, String cucina, Integer fasciaPrezzo,

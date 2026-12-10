@@ -90,6 +90,15 @@ public class TheKnifeServiceImpl extends UnicastRemoteObject implements TheKnife
     }
 
     @Override
+    public List<String> elencoCucine() throws RemoteException {
+        try {
+            return ristoranteDAO.elencoCucine();
+        } catch (SQLException e) {
+            throw errore("Errore del database", e);
+        }
+    }
+
+    @Override
     public List<Ristorante> cercaRistorante(String citta, String cucina, Integer fasciaPrezzo, Boolean delivery,
             Boolean prenotazione, Integer stelleMin, Integer idUtente, double[] posizioneGuest,
             Integer raggioKm, int pagina) throws RemoteException {

@@ -62,6 +62,9 @@ public class HomeController {
     private final List<String> tutteLeCitta = new ArrayList<>();
     private boolean aggiornandoCitta = false;
 
+    private final List<String> tutteLeCucine = new ArrayList<>();
+    private boolean aggiornandoCucina = false;
+
     private double[] posizioneGuest;
 
     public void init(Utente utente, double[] posizioneGuest) {
@@ -76,6 +79,7 @@ public class HomeController {
             inizialeLabel.setText("?");
         }
         caricaCitta();
+        caricaCucine();
         caricaRistoranti();
     }
 
@@ -130,7 +134,43 @@ public class HomeController {
                 }
             }
         });
+
+
+        comboCucina.getEditor().textProperty().addListener(new ChangeListener<String>() {
+            @Override
+            public void changed(ObservableValue<? extends String> obs, String vecchio, String nuovo) {
+                if (aggiornandoCucina)
+                    return;
+                if (nuovo != null && nuovo.equals(comboCucina.getValue()))
+                    return;
+
+                String filtro = (nuovo == null) ? "" : nuovo.trim().toLowerCase();
+                List<String> filtrate = new ArrayList<>();
+
+                for (String c : tutteLeCucine) {
+                    if (filtro.isEmpty() || c.toLowerCase().startsWith(filtro)) {
+                        filtrate.add(c);
+                    }
+                }
+
+                aggiornandoCucina = true;
+                comboCucina.getItems().setAll(filtrate);
+                if (nuovo != null && !nuovo.equals(comboCucina.getEditor().getText())) {
+                    comboCucina.getEditor().setText(nuovo);
+                    comboCucina.getEditor().positionCaret(nuovo.length());
+                }
+                aggiornandoCucina = false;
+
+                if (!filtro.isEmpty() && !filtro.equals("tutte") && comboCucina.getEditor().isFocused() && !filtrate.isEmpty()) {
+                    comboCucina.show();
+                } else {
+                    comboCucina.hide();
+                }
+            }
+        });
     }
+
+    
 
     @FXML
     private void handleCerca() {
@@ -176,6 +216,31 @@ public class HomeController {
                     }
                 });
     }
+
+    private void caricaCucine() {
+    GestoreRichieste.getInstance().exec(
+            new Operazione<List<String>>() {
+                @Override
+                public List<String> esegui() throws Exception {
+                    return GestoreRichieste.getInstance().getService().elencoCucine();
+                }
+            },
+            new Esito<List<String>>() {
+                @Override
+                public void successo(List<String> cucine) {
+                    tutteLeCucine.clear();
+                    if (cucine != null) {
+                        tutteLeCucine.addAll(cucine);
+                    }
+                    comboCucina.getItems().setAll(tutteLeCucine);
+                }
+
+                @Override
+                public void errore(Exception e) {
+                    e.printStackTrace();
+                }
+            });
+}
 
     private void caricaRistoranti() {
         final String citta = normalizzaCombo(comboCitta);
