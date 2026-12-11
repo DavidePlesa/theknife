@@ -20,8 +20,11 @@ public class RistoranteDAO {
               WHERE rc.id_ristorante = r.id) AS tipo_cucina
             """;
 
-    private static final String DISTANZA_KM = "sqrt(power((l.latitudine - ?) * 111.0, 2) "
-            + "+ power((l.longitudine - ?) * 111.0 * cos(radians(?)), 2))";
+    private static final String DISTANZA_UTENTE = "sqrt(power((l.latitudine - ?) * 111.0, 2) "
+            + "+ power((l.longitudine - ?) * 111.0, 2))";
+
+    private static final String DISTANZA_DA_CITTA = "sqrt(power((l.latitudine - pc.lat) * 111.0, 2) "
+            + "+ power((l.longitudine - pc.lon) * 111.0, 2))";
 
     public RistoranteDAO(DBManager dbManager) {
         this.dbManager = dbManager;
@@ -61,20 +64,28 @@ public class RistoranteDAO {
 
         boolean hasCitta = citta != null && !citta.isBlank();
         boolean hasCucina = cucina != null && !cucina.isBlank();
+        boolean raggioCitta = hasCitta && raggioKm != null;
         boolean perDistanza = !hasCitta && lat != null && lon != null && raggioKm != null;
 
-        StringBuilder query = new StringBuilder(
-                "SELECT r.*, l.location, l.address, l.latitudine, l.longitudine, "
-                        + CUCINE_AGG
-                        + "FROM ristorantitheknife r "
-                        + "JOIN luoghi l ON l.id = r.id_luogo "
-                        + "WHERE 1=1 ");
-
-        // L'ordine in cui si accodano i filtri è lo stesso dei set... più sotto.
-        if (perDistanza)
-            query.append("AND ").append(DISTANZA_KM).append(" <= ? ");
+        StringBuilder query = new StringBuilder();
         if (hasCitta)
-            query.append("AND starts_with(LOWER(l.location), LOWER(?)) ");
+            query.append("WITH posizione_citta AS (SELECT AVG(latitudine) AS lat, AVG(longitudine) AS lon "
+                    + "FROM luoghi WHERE starts_with(LOWER(location), LOWER(?))) ");
+        query.append("SELECT r.*, l.location, l.address, l.latitudine, l.longitudine, ")
+                .append(CUCINE_AGG)
+                .append("FROM ristorantitheknife r ")
+                .append("JOIN luoghi l ON l.id = r.id_luogo ");
+        if (hasCitta)
+            query.append("CROSS JOIN posizione_citta pc ");
+        query.append("WHERE 1=1 ");
+        if (perDistanza)
+            query.append("AND ").append(DISTANZA_UTENTE).append(" <= ? ");
+        if (hasCitta) {
+            query.append("AND (starts_with(LOWER(l.location), LOWER(?)) ");
+            if (raggioCitta)
+                query.append("OR ").append(DISTANZA_DA_CITTA).append(" <= ? ");
+            query.append(") ");
+        }
         if (hasCucina)
             query.append("""
                     AND EXISTS (SELECT 1
@@ -93,7 +104,9 @@ public class RistoranteDAO {
             query.append("AND (SELECT AVG(voto) FROM recensioni WHERE id_ristorante = r.id) >= ? ");
 
         if (perDistanza)
-            query.append("ORDER BY ").append(DISTANZA_KM).append(", r.id ");
+            query.append("ORDER BY ").append(DISTANZA_UTENTE).append(", r.id ");
+        else if (raggioCitta)
+            query.append("ORDER BY ").append(DISTANZA_DA_CITTA).append(", r.id ");
         else
             query.append("ORDER BY r.id ");
         query.append("LIMIT ? OFFSET ?");
@@ -101,14 +114,18 @@ public class RistoranteDAO {
         try (Connection conn = dbManager.getConnection();
                 PreparedStatement pstmt = conn.prepareStatement(query.toString())) {
             int i = 1;
+            if (hasCitta)
+                pstmt.setString(i++, citta.trim());
             if (perDistanza) {
                 pstmt.setDouble(i++, lat);
                 pstmt.setDouble(i++, lon);
-                pstmt.setDouble(i++, lat);
                 pstmt.setInt(i++, raggioKm);
             }
-            if (hasCitta)
+            if (hasCitta) {
                 pstmt.setString(i++, citta.trim());
+                if (raggioCitta)
+                    pstmt.setInt(i++, raggioKm);
+            }
             if (hasCucina)
                 pstmt.setString(i++, cucina.trim());
             if (fasciaPrezzo != null)
@@ -122,7 +139,6 @@ public class RistoranteDAO {
             if (perDistanza) {
                 pstmt.setDouble(i++, lat);
                 pstmt.setDouble(i++, lon);
-                pstmt.setDouble(i++, lat);
             }
             pstmt.setInt(i++, pageSize);
             pstmt.setInt(i, offset);

@@ -21,7 +21,6 @@ public class TheKnifeServiceImpl extends UnicastRemoteObject implements TheKnife
 
     // Condivise da tutti i client: ogni accesso avviene dentro synchronized sulla
     // mappa stessa
-    private final Map<String, double[]> coordinateCitta = new HashMap<>();
     private final Map<Integer, double[]> coordinateUtenti = new HashMap<>();
 
     public TheKnifeServiceImpl() throws RemoteException {
@@ -39,7 +38,7 @@ public class TheKnifeServiceImpl extends UnicastRemoteObject implements TheKnife
     @Override
     public Utente login(String username, String passwordCifrata) throws RemoteException {
         try {
-            return utenteDAO.autentica(username, passwordCifrata); // null = credenziali errate
+            return utenteDAO.autentica(username, passwordCifrata);
         } catch (SQLException e) {
             throw errore("Errore del database durante il login", e);
         }
@@ -108,13 +107,7 @@ public class TheKnifeServiceImpl extends UnicastRemoteObject implements TheKnife
             String filtroCitta = null;
 
             if (citta != null && !citta.isBlank()) {
-                double[] coord = coordinatePerCitta(citta);
-                if (coord != null) {
-                    lat = coord[0];
-                    lon = coord[1];
-                } else {
-                    filtroCitta = citta;
-                }
+                filtroCitta = citta;
             } else {
                 double[] coord = (idUtente != null) ? coordinateDomicilio(idUtente) : posizioneGuest;
                 if (coord != null) {
@@ -124,27 +117,11 @@ public class TheKnifeServiceImpl extends UnicastRemoteObject implements TheKnife
             }
             return ristoranteDAO.cerca(filtroCitta, cucina, fasciaPrezzo, delivery, prenotazione,
                     stelleMin, lat, lon, raggioKm, pagina);
-        } catch (SQLException | IOException e) {
+        } catch (SQLException |
+
+                IOException e) {
             throw errore("Errore durante la ricerca", e);
         }
-    }
-
-    private double[] coordinatePerCitta(String citta) throws IOException {
-        String chiave = citta.trim().toLowerCase();
-        double[] coord;
-        synchronized (coordinateCitta) {
-            coord = coordinateCitta.get(chiave);
-        }
-        if (coord == null) {
-            float[] f = GeoTheKnife.getLatitudineLongitudine(citta.trim());
-            if (f != null) {
-                coord = new double[] { f[0], f[1] };
-                synchronized (coordinateCitta) {
-                    coordinateCitta.put(chiave, coord);
-                }
-            }
-        }
-        return coord;
     }
 
     private double[] coordinateDomicilio(int idUtente) throws SQLException, IOException {
