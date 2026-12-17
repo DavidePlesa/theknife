@@ -1,0 +1,195 @@
+/* =========================================================
+   The Knife - Dark Theme (coerente con la schermata Home)
+   ========================================================= */
+
+.root-pane {
+    -fx-background-color: #121212;
+    -fx-font-family: "Segoe UI", "Inter", "Helvetica Neue", sans-serif;
+}
+
+/* Top Bar */
+.top-bar {
+    -fx-background-color: #181818;
+    -fx-border-color: transparent transparent #2a2a2a transparent;
+    -fx-border-width: 1px;
+}
+
+.brand-title {
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+.user-label {
+    -fx-text-fill: #a0a0a0;
+    -fx-font-size: 13px;
+}
+
+/* ScrollPane */
+.main-scroll {
+    -fx-background-color: transparent;
+    -fx-background: #121212;
+    -fx-border-color: transparent;
+}
+
+.main-scroll > .viewport {
+    -fx-background-color: #121212;
+}
+
+.content-container {
+    -fx-background-color: #121212;
+}
+
+/* Card (stesso stile delle card in TheKnife - Home) */
+.card {
+    -fx-background-color: #1e1e1e;
+    -fx-background-radius: 10px;
+    -fx-border-color: #303030;
+    -fx-border-radius: 10px;
+    -fx-border-width: 1px;
+}
+
+/* Titoli e testi principali */
+.restaurant-title {
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+}
+
+.section-title {
+    -fx-text-fill: #8c8c8c;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-letter-spacing: 0.5px;
+    -fx-padding: 0 0 4 0;
+}
+
+.cuisine-text {
+    -fx-text-fill: #8fa8d6;
+    -fx-font-size: 14px;
+    -fx-font-weight: normal;
+}
+
+.meta-text {
+    -fx-text-fill: #b0b0b0;
+    -fx-font-size: 14px;
+}
+
+.meta-dot {
+    -fx-text-fill: #666666;
+    -fx-font-size: 14px;
+}
+
+/* Badge Media Voti (bordo e testo verde come "Mostrati 10 ristoranti") */
+.rating-badge {
+    -fx-text-fill: #2ecc71;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-background-color: rgba(46, 204, 113, 0.12);
+    -fx-background-radius: 16px;
+    -fx-border-color: #2ecc71;
+    -fx-border-radius: 16px;
+    -fx-border-width: 1px;
+    -fx-padding: 5px 14px;
+}
+
+/* Dettagli */
+.detail-label {
+    -fx-text-fill: #9a9a9a;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+.detail-value {
+    -fx-text-fill: #e8e8e8;
+    -fx-font-size: 13px;
+}
+
+.detail-value-accent {
+    -fx-text-fill: #2ecc71;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+.detail-link {
+    -fx-text-fill: #2ecc71;
+    -fx-font-size: 13px;
+    -fx-underline: true;
+    -fx-cursor: hand;
+}
+
+.description-text {
+    -fx-text-fill: #d6d6d6;
+    -fx-font-size: 14px;
+}
+
+/* Pulsanti */
+.btn-primary {
+    -fx-background-color: #2ecc71;
+    -fx-text-fill: #0d1f14;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6px;
+    -fx-padding: 10px 20px;
+    -fx-cursor: hand;
+}
+
+.btn-primary:hover {
+    -fx-background-color: #36de7d;
+}
+
+.btn-secondary {
+    -fx-background-color: #1e1e1e;
+    -fx-text-fill: #e8e8e8;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6px;
+    -fx-border-color: #3d3d3d;
+    -fx-border-radius: 6px;
+    -fx-border-width: 1px;
+    -fx-padding: 9px 18px;
+    -fx-cursor: hand;
+}
+
+.btn-secondary:hover {
+    -fx-background-color: #2a2a2a;
+    -fx-border-color: #555555;
+}
+
+.btn-back {
+    -fx-background-color: transparent;
+    -fx-text-fill: #2ecc71;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-border-color: #2ecc71;
+    -fx-border-radius: 16px;
+    -fx-border-width: 1px;
+    -fx-background-radius: 16px;
+    -fx-padding: 5px 14px;
+    -fx-cursor: hand;
+}
+
+.btn-back:hover {
+    -fx-background-color: rgba(46, 204, 113, 0.15);
+}
+
+/* Scrollbar minimale scura */
+.scroll-bar:vertical {
+    -fx-background-color: transparent;
+    -fx-pref-width: 8px;
+}
+
+.scroll-bar:vertical .thumb {
+    -fx-background-color: #333333;
+    -fx-background-radius: 4px;
+}
+
+.scroll-bar:vertical .track {
+    -fx-background-color: transparent;
+}
+
+.scroll-bar .increment-button,
+.scroll-bar .decrement-button {
+    -fx-padding: 0;
+    -fx-background-color: transparent;
+}

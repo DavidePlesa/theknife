@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+
+<AnchorPane prefHeight="720.0" prefWidth="1050.0" styleClass="root-pane" stylesheets="@restaurant-details.css" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="theknife.client.RestaurantDetailController">
+   <children>
+      <BorderPane AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+         <!-- TOP BAR -->
+         <top>
+            <HBox alignment="CENTER_LEFT" spacing="12.0" styleClass="top-bar">
+               <padding>
+                  <Insets bottom="12.0" left="24.0" right="24.0" top="12.0" />
+               </padding>
+               <children>
+                  <ImageView fitHeight="40.0" fitWidth="40.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@The_Knife_logo.png" />
+                     </image>
+                  </ImageView>
+                  <Label styleClass="brand-title" text="The Knife" />
+                  <Region HBox.hgrow="ALWAYS" />
+                  <Button mnemonicParsing="false" onAction="#handleTornaAllaLista" styleClass="btn-back" text="↩ Torna alla lista" />
+               </children>
+            </HBox>
+         </top>
+
+         <!-- CONTENUTO PRINCIPALE -->
+         <center>
+            <ScrollPane fitToWidth="true" styleClass="main-scroll">
+               <content>
+                  <VBox spacing="20.0" styleClass="content-container">
+                     <padding>
+                        <Insets bottom="28.0" left="32.0" right="32.0" top="24.0" />
+                     </padding>
+                     <children>
+
+                        <!-- HERO / HEADER CARD -->
+                        <VBox spacing="10.0" styleClass="card">
+                           <padding>
+                              <Insets bottom="22.0" left="26.0" right="26.0" top="22.0" />
+                           </padding>
+                           <children>
+                              <HBox alignment="CENTER_LEFT" spacing="12.0">
+                                 <children>
+                                    <Label fx:id="nomeLabel" styleClass="restaurant-title" text="Nome Ristorante" />
+                                    <Region HBox.hgrow="ALWAYS" />
+                                    <Label fx:id="votoBadgeLabel" styleClass="rating-badge" text="★ N/D" />
+                                 </children>
+                              </HBox>
+                              <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                 <children>
+                                    <Label fx:id="headerCucinaLabel" styleClass="cuisine-text" text="Tipo di Cucina" />
+                                    <Label styleClass="meta-dot" text="•" />
+                                    <Label fx:id="headerCittaLabel" styleClass="meta-text" text="Città" />
+                                 </children>
+                              </HBox>
+                           </children>
+                        </VBox>
+
+                        <!-- GRIGLIA DETTAGLI (2 COLONNE) -->
+                        <GridPane hgap="20.0" vgap="20.0">
+                           <columnConstraints>
+                              <ColumnConstraints hgrow="SOMETIMES" percentWidth="50.0" />
+                              <ColumnConstraints hgrow="SOMETIMES" percentWidth="50.0" />
+                           </columnConstraints>
+                           <rowConstraints>
+                              <RowConstraints vgrow="SOMETIMES" />
+                           </rowConstraints>
+                           <children>
+
+                              <!-- COLONNA SINISTRA: Informazioni & Contatti -->
+                              <VBox spacing="14.0" styleClass="card" GridPane.columnIndex="0">
+                                 <padding>
+                                    <Insets bottom="20.0" left="24.0" right="24.0" top="20.0" />
+                                 </padding>
+                                 <children>
+                                    <Label styleClass="section-title" text="INFORMAZIONI E CONTATTI" />
+
+                                    <HBox alignment="CENTER_LEFT" spacing="8.0">
+                                       <children>
+                                          <Label minWidth="140.0" styleClass="detail-label" text="Media Voti:" />
+                                          <Label fx:id="mediaVotiLabel" styleClass="detail-value" text="N/D" wrapText="true" />
+                                       </children>
+                                    </HBox>
+
+                                    <HBox alignment="CENTER_LEFT" spacing="8.0">
+                                       <children>
+                                          <Label minWidth="140.0" styleClass="detail-label" text="Numero di Telefono:" />
+                                          <Label fx:id="telefonoLabel" styleClass="detail-value" text="N/D" wrapText="true" />
+                                       </children>
+                                    </HBox>
+
+                                    <HBox alignment="CENTER_LEFT" spacing="8.0">
+                                       <children>
+                                          <Label minWidth="140.0" styleClass="detail-label" text="Città:" />
+                                          <Label fx:id="cittaLabel" styleClass="detail-value" text="N/D" wrapText="true" />
+                                       </children>
+                                    </HBox>
+
+                                    <HBox alignment="CENTER_LEFT" spacing="8.0">
+                                       <children>
+                                          <Label minWidth="140.0" styleClass="detail-label" text="Indirizzo:" />
+                                          <Label fx:id="indirizzoLabel" styleClass="detail-value" text="N/D" wrapText="true" />
+                                       </children>
+                                    </HBox>
+
+                                    <HBox alignment="CENTER_LEFT" spacing="8.0">
+                                       <children>
+                                          <Label minWidth="140.0" styleClass="detail-label" text="Sito Web:" />
+                                          <Label fx:id="sitoWebLabel" styleClass="detail-link" text="N/D" wrapText="true" />
+                                       </children>
+                                    </HBox>
+                                 </children>
+                              </VBox>
+
+                              <!-- COLONNA DESTRA: Cucina & Servizi -->
+                              <VBox spacing="14.0" styleClass="card" GridPane.columnIndex="1">
+                                 <padding>
+                                    <Insets bottom="20.0" left="24.0" right="24.0" top="20.0" />
+                                 </padding>
+                                 <children>
+                                    <Label styleClass="section-title" text="CUCINA E SERVIZI" />
+
+                                    <HBox alignment="CENTER_LEFT" spacing="8.0">
+                                       <children>
+                                          <Label minWidth="130.0" styleClass="detail-label" text="Tipo di Cucina:" />
+                                          <Label fx:id="cucinaLabel" styleClass="cuisine-text" text="N/D" wrapText="true" />
+                                       </children>
+                                    </HBox>
+
+                                    <HBox alignment="CENTER_LEFT" spacing="8.0">
+                                       <children>
+                                          <Label minWidth="130.0" styleClass="detail-label" text="Booking:" />
+                                          <Label fx:id="bookingLabel" styleClass="detail-value" text="N/D" wrapText="true" />
+                                       </children>
+                                    </HBox>
+
+                                    <HBox alignment="CENTER_LEFT" spacing="8.0">
+                                       <children>
+                                          <Label minWidth="130.0" styleClass="detail-label" text="Delivery:" />
+                                          <Label fx:id="deliveryLabel" styleClass="detail-value" text="N/D" wrapText="true" />
+                                       </children>
+                                    </HBox>
+
+                                    <HBox alignment="CENTER_LEFT" spacing="8.0">
+                                       <children>
+                                          <Label minWidth="130.0" styleClass="detail-label" text="Stelle:" />
+                                          <Label fx:id="stelleLabel" styleClass="detail-value-accent" text="N/D" wrapText="true" />
+                                       </children>
+                                    </HBox>
+
+                                    <HBox alignment="TOP_LEFT" spacing="8.0">
+                                       <children>
+                                          <Label minWidth="130.0" styleClass="detail-label" text="Servizi Offerti:" />
+                                          <Label fx:id="serviziLabel" styleClass="detail-value" text="N/D" wrapText="true" />
+                                       </children>
+                                    </HBox>
+                                 </children>
+                              </VBox>
+                           </children>
+                        </GridPane>
+
+                        <!-- CARD DESCRIZIONE -->
+                        <VBox spacing="10.0" styleClass="card">
+                           <padding>
+                              <Insets bottom="22.0" left="26.0" right="26.0" top="20.0" />
+                           </padding>
+                           <children>
+                              <Label styleClass="section-title" text="DESCRIZIONE" />
+                              <Label fx:id="descrizioneLabel" lineSpacing="4.0" styleClass="description-text" text="Non disponibile" wrapText="true" />
+                           </children>
+                        </VBox>
+
+                        <!-- BARRA AZIONI -->
+                        <HBox alignment="CENTER_LEFT" spacing="14.0">
+                           <padding>
+                              <Insets top="4.0" />
+                           </padding>
+                           <children>
+                              <Button fx:id="btnVediRecensioni" mnemonicParsing="false" onAction="#handleVediRecensioni" styleClass="btn-secondary" text="VEDI RECENSIONI" />
+                              <Button fx:id="btnScriviRecensione" mnemonicParsing="false" onAction="#handleScriviRecensione" styleClass="btn-secondary" text="SCRIVI RECENSIONE" />
+                              <Region HBox.hgrow="ALWAYS" />
+                              <Button fx:id="btnPreferiti" mnemonicParsing="false" onAction="#handlePreferiti" styleClass="btn-primary" text="AGGIUNGI AI PREFERITI" />
+                           </children>
+                        </HBox>
+
+                     </children>
+                  </VBox>
+               </content>
+            </ScrollPane>
+         </center>
+      </BorderPane>
+   </children>
+</AnchorPane>

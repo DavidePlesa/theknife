@@ -129,7 +129,6 @@ public class HomeController {
             }
         });
 
-
         comboCucina.getEditor().textProperty().addListener(new ChangeListener<String>() {
             @Override
             public void changed(ObservableValue<? extends String> obs, String vecchio, String nuovo) {
@@ -166,8 +165,6 @@ public class HomeController {
         comboPrezzo.getItems().setAll("Tutti", "€", "€€", "€€€", "€€€€");
         comboPrezzo.setValue("Tutti");
     }
-
-    
 
     @FXML
     private void handleCerca() {
@@ -215,29 +212,29 @@ public class HomeController {
     }
 
     private void caricaCucine() {
-    GestoreRichieste.getInstance().exec(
-            new Operazione<List<String>>() {
-                @Override
-                public List<String> esegui() throws Exception {
-                    return GestoreRichieste.getInstance().getService().elencoCucine();
-                }
-            },
-            new Esito<List<String>>() {
-                @Override
-                public void successo(List<String> cucine) {
-                    tutteLeCucine.clear();
-                    if (cucine != null) {
-                        tutteLeCucine.addAll(cucine);
+        GestoreRichieste.getInstance().exec(
+                new Operazione<List<String>>() {
+                    @Override
+                    public List<String> esegui() throws Exception {
+                        return GestoreRichieste.getInstance().getService().elencoCucine();
                     }
-                    comboCucina.getItems().setAll(tutteLeCucine);
-                }
+                },
+                new Esito<List<String>>() {
+                    @Override
+                    public void successo(List<String> cucine) {
+                        tutteLeCucine.clear();
+                        if (cucine != null) {
+                            tutteLeCucine.addAll(cucine);
+                        }
+                        comboCucina.getItems().setAll(tutteLeCucine);
+                    }
 
-                @Override
-                public void errore(Exception e) {
-                    e.printStackTrace();
-                }
-            });
-}
+                    @Override
+                    public void errore(Exception e) {
+                        e.printStackTrace();
+                    }
+                });
+    }
 
     private void caricaRistoranti() {
         final String citta = normalizzaCombo(comboCitta);
@@ -318,6 +315,7 @@ public class HomeController {
 
                 RestaurantCardController cardController = loader.getController();
                 cardController.setRistorante(r);
+                cardController.setHomeController(this);
 
                 gridPane.add(card, col, row);
 
@@ -333,6 +331,25 @@ public class HomeController {
 
         labelRisultati.setText("Mostrati " + ristoranti.size() + " ristoranti");
         btnNext.setDisable(ristoranti.size() < PAGE_SIZE);
+    }
+
+    public void apriDettaglio(Ristorante ristorante) {
+        /* 
+            if (ristorante == null || gridPane.getScene() == null) {
+                return;
+            }
+        */
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("RestourantDetailView.fxml"));
+            Parent root = loader.load();
+            RestaurantDetailController controller = loader.getController();
+            controller.init(ristorante, utente, gridPane.getScene().getRoot());
+            String titolo = "TheKnife - " + (ristorante.getNome() != null ? ristorante.getNome() : "Dettaglio");
+            SceneManager.cambiaView(gridPane, root, titolo);
+        } catch (Exception e) {
+            labelRisultati.setText("Errore nel caricamento del ristorante.");
+            e.printStackTrace();
+        }
     }
 
     private String normalizzaCombo(ComboBox<String> combo) {

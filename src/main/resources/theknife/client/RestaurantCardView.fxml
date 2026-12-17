@@ -4,7 +4,14 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox spacing="4" styleClass="ristorante-card" fx:controller="theknife.client.RestaurantCardController" stylesheets="@restaurantCard.css" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1">
+<VBox spacing="4"
+      styleClass="ristorante-card"
+      style="-fx-cursor: hand;"
+      onMouseClicked="#handleApriDettaglio"
+      fx:controller="theknife.client.RestaurantCardController"
+      stylesheets="@restaurantCard.css"
+      xmlns="http://javafx.com/javafx/17"
+      xmlns:fx="http://javafx.com/fxml/1">
     <padding>
         <Insets top="14" right="14" bottom="14" left="14" />
     </padding>
