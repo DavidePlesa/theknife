@@ -1,0 +1,96 @@
+.root {
+    -fx-background-color: #121212;
+    -fx-font-family: "System";
+}
+
+#topbar {
+    -fx-background-color: #1a1a1a;
+    -fx-border-color: #2a2a2a;
+    -fx-border-width: 0 0 1 0;
+    -fx-padding: 0 20 0 20;
+    -fx-spacing: 9;
+    -fx-alignment: CENTER_LEFT;
+}
+
+#logoLabel {
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: bold;
+    -fx-font-size: 15px;
+}
+
+#btnIndietro {
+    -fx-text-fill: #23a952;
+    -fx-background-color: rgba(255, 255, 255, 0.05);
+    -fx-border-color: #23a952;
+    -fx-border-radius: 5;
+    -fx-background-radius: 5;
+    -fx-padding: 6 14 6 14;
+    -fx-font-size: 12px;
+    -fx-cursor: hand;
+}
+
+#btnIndietro:hover {
+    -fx-background-color: #23a955;
+    -fx-text-fill: white;
+}
+
+#centerPane {
+    -fx-background-color: #121212;
+    -fx-padding: 32 32 0 32;
+    -fx-spacing: 8;
+}
+
+#titoloUtente , #titoloNomeUtente {
+    -fx-text-fill: #f0fdf4;
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+}
+
+#sottotitoloUtente {
+    -fx-text-fill: #9ca3af;
+    -fx-font-size: 13px;
+    -fx-font-weight: normal;
+}
+
+#cardRow {
+    -fx-spacing: 16;
+    -fx-padding: 24 0 0 0;
+}
+
+.user-card {
+    -fx-background-color: #1c1c1c;
+    -fx-background-radius: 12;
+    -fx-border-color: #2a2a2a;
+    -fx-border-width: 1;
+    -fx-border-radius: 12;
+    -fx-padding: 22;
+    -fx-spacing: 10;
+    -fx-alignment: TOP_LEFT;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.22), 12, 0, 0, 2);
+    -fx-cursor: hand;
+}
+
+.user-card:hover,
+.user-card:focused {
+    -fx-background-color: #232323;
+    -fx-border-color: rgba(34, 197, 94, 0.45);
+}
+
+.user-card-title {
+    -fx-text-fill: white;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+.user-card-desc {
+    -fx-text-fill: #a1a1aa;
+    -fx-font-size: 12px;
+    -fx-wrap-text: true;
+}
+
+.user-card-open {
+    -fx-text-fill: #23a952;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+

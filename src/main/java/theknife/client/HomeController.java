@@ -371,4 +371,25 @@ public class HomeController {
             e.printStackTrace();
         }
     }
+
+     @FXML
+    private void handleApriProfilo() {
+        if (utente == null) {
+            return;
+        }
+
+        numeroRichiesta++;
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("ProfileView.fxml"));
+            Parent root = loader.load();
+
+            ProfileController profileController = loader.getController();
+            profileController.init(utente, posizioneGuest);
+
+            SceneManager.cambiaView(benvenutoLabel, root, "TheKnife - Profilo");
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+	
 }

@@ -42,7 +42,7 @@
                         <Label fx:id="benvenutoLabel" text="Utente" />
                      </children>
                   </HBox>
-                  <StackPane>
+                  <StackPane onMouseClicked="#handleApriProfilo" style="-fx-cursor: hand;">
                      <Circle fill="#166534" radius="18.0" stroke="#22c55e" strokeType="INSIDE" strokeWidth="1.5" />
                      <Label fx:id="inizialeLabel" style="-fx-font-weight: bold;" text="U" />
                   </StackPane>

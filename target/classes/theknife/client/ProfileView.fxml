@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Priority?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane fx:controller="theknife.client.ProfileController" prefHeight="560.0" prefWidth="960.0" stylesheets="@profile.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
+
+   <!-- TOPBAR -->
+   <top>
+      <HBox id="topbar" prefHeight="56.0">
+         <children>
+            <ImageView fitHeight="32.0" fitWidth="96.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@The_Knife_logo.png" />
+               </image>
+            </ImageView>
+            <Label id="logoLabel" text="The Knife" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Button id="btnIndietro" fx:id="btnIndietro" mnemonicParsing="false" text="Torna indietro ↩" />
+         </children>
+      </HBox>
+   </top>
+
+   <!-- CONTENUTO -->
+   <center>
+      <VBox id="centerPane">
+         <children>
+            <HBox id="userImageContainer">
+               <children>
+                  <Label id="titoloUtente" fx:id="titoloUtente" text="Ciao, " />
+                  <Label id="titoloNomeUtente" fx:id="titoloNomeUtente" text="Utente " />
+               </children>
+            </HBox>
+            <Label id="sottotitoloUtente" fx:id="sottotitoloUtente" text="Cosa vuoi fare oggi?" />
+
+            <HBox id="cardRow">
+               <children>
+                  <VBox fx:id="card1" focusTraversable="true" maxWidth="Infinity" prefHeight="190.0" prefWidth="0.0" styleClass="user-card" HBox.hgrow="ALWAYS">
+                     <children>
+                        <Label fx:id="card1Title" styleClass="user-card-title" text="Visualizza Il mio profilo" />
+                        <Label fx:id="card1Desc" styleClass="user-card-desc" text="Username, password e altri dati." wrapText="true" />
+                        <Region VBox.vgrow="ALWAYS" />
+                        <Label styleClass="user-card-open" text="Apri →" />
+                     </children>
+                  </VBox>
+
+                  <VBox fx:id="card2" focusTraversable="true" maxWidth="Infinity" prefHeight="190.0" prefWidth="0.0" styleClass="user-card" HBox.hgrow="ALWAYS">
+                     <children>
+                        <Label fx:id="card2Title" styleClass="user-card-title" text="Visualizza I tuoi preferiti" />
+                        <Label fx:id="card2Desc" styleClass="user-card-desc" text="I ristoranti che hai salvato nella tua lista di preferiti." wrapText="true" />
+                        <Region VBox.vgrow="ALWAYS" />
+                        <Label styleClass="user-card-open" text="Apri →" />
+                     </children>
+                  </VBox>
+
+                  <VBox fx:id="card3" focusTraversable="true" maxWidth="Infinity" prefHeight="190.0" prefWidth="0.0" styleClass="user-card" HBox.hgrow="ALWAYS">
+                     <children>
+                        <Label fx:id="card3Title" styleClass="user-card-title" text="Visualizza Le tue recensioni" />
+                        <Label fx:id="card3Desc" styleClass="user-card-desc" text="Le recensioni che hai pubblicato, da modificare o eliminare." wrapText="true" />
+                        <Region VBox.vgrow="ALWAYS" />
+                        <Label styleClass="user-card-open" text="Apri →" />
+                     </children>
+                  </VBox>
+
+                  <VBox fx:id="card4" focusTraversable="true" managed="false" maxWidth="Infinity" minWidth="0.0" prefHeight="190.0" prefWidth="0.0" styleClass="user-card" visible="false" HBox.hgrow="ALWAYS">
+                     <children>
+                        <Label fx:id="card4Title" styleClass="user-card-title" text="visualizza i tuoi ristoranti" />
+                        <Label fx:id="card4Desc" minHeight="-Infinity" styleClass="user-card-desc" text="Gestisci i tuoi locali" wrapText="true" />
+                        <Region VBox.vgrow="ALWAYS" />
+                        <Label styleClass="user-card-open" text="Apri →" />
+                     </children>
+                  </VBox>
+               </children>
+            </HBox>
+         </children>
+      </VBox>
+   </center>
+</BorderPane>
