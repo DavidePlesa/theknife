@@ -96,12 +96,6 @@ public class HomeController {
             spinnerValutazione.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(0, 5, 0));
         }
 
-        /*
-         * TO-DO: implementare filtro per fascia di prezzo
-         * comboPrezzo.getItems().addAll("Tutti", "$", "$$", "$$$", "$$$$");
-         * comboPrezzo.setValue("Tutti");
-         */
-
         comboCitta.getEditor().textProperty().addListener(new ChangeListener<String>() {
             @Override
             public void changed(ObservableValue<? extends String> obs, String vecchio, String nuovo) {
@@ -168,6 +162,9 @@ public class HomeController {
                 }
             }
         });
+
+        comboPrezzo.getItems().setAll("Tutti", "€", "€€", "€€€", "€€€€");
+        comboPrezzo.setValue("Tutti");
     }
 
     
@@ -248,7 +245,6 @@ public class HomeController {
         final Boolean delivery = checkDelivery.isSelected() ? Boolean.TRUE : null;
         final Boolean prenotazione = checkPrenotazione.isSelected() ? Boolean.TRUE : null;
 
-        // FIltro prezzo da implementare
         String prezzo = comboPrezzo.getValue();
         final Integer fasciaPrezzo = (prezzo == null || prezzo.equals("Tutti")) ? null
                 : Integer.valueOf(prezzo.length());

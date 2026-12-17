@@ -54,6 +54,20 @@ public class RistoranteDAO {
         return cucine;
     }
 
+    public List<String> elencoFascePrezzo() throws SQLException {
+        List<String> fascePrezzo = new ArrayList<>();
+        String query = "SELECT DISTINCT TRIM(prezzo) AS fascia FROM ristoranti WHERE prezzo IS NOT NULL ORDER BY LENGTH(TRIM(prezzo)) ASC";
+
+        try (Connection conn = dbManager.getConnection();
+                PreparedStatement pstmt = conn.prepareStatement(query);
+                ResultSet rs = pstmt.executeQuery()) {
+            while (rs.next()) {
+                fascePrezzo.add(rs.getString(1));
+            }
+        }
+        return fascePrezzo;
+    }
+
     public List<Ristorante> cerca(String citta, String cucina, Integer fasciaPrezzo,
             Boolean delivery, Boolean prenotazione, Integer stelleMin,
             Double lat, Double lon, Integer raggioKm, int pagina) throws SQLException {

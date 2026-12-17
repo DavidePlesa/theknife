@@ -19,6 +19,8 @@ public interface TheKnifeService extends Remote {
 
         List<String> elencoCucine() throws RemoteException;
 
+        List<String> elencoFascePrezzo() throws RemoteException;
+
         List<Ristorante> cercaRistorante(String citta, String cucina, Integer fasciaPrezzo, Boolean delivery,
                         Boolean prenotazione, Integer stelleMin, Integer idUtente, double[] posizioneGuest,
                         Integer raggioKm, int pagina) throws RemoteException;
