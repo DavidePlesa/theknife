@@ -5,9 +5,11 @@
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.Priority?>
 <?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.VBox?>
 
 <BorderPane fx:controller="theknife.client.ProfileController" prefHeight="560.0" prefWidth="960.0" stylesheets="@profile.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
@@ -23,7 +25,7 @@
             </ImageView>
             <Label id="logoLabel" text="The Knife" />
             <Region HBox.hgrow="ALWAYS" />
-            <Button id="btnIndietro" fx:id="btnIndietro" mnemonicParsing="false" text="Torna indietro ↩" />
+            <Button id="btnIndietro" fx:id="btnIndietro" mnemonicParsing="false" onAction="#handleTornaAllaHome" text="Torna indietro ↩" />
          </children>
       </HBox>
    </top>
@@ -35,50 +37,58 @@
             <HBox id="userImageContainer">
                <children>
                   <Label id="titoloUtente" fx:id="titoloUtente" text="Ciao, " />
-                  <Label id="titoloNomeUtente" fx:id="titoloNomeUtente" text="Utente " />
+                  <Label id="titoloNomeUtente" fx:id="titoloNomeUtente" text="Utente" />
                </children>
             </HBox>
             <Label id="sottotitoloUtente" fx:id="sottotitoloUtente" text="Cosa vuoi fare oggi?" />
 
-            <HBox id="cardRow">
+            <GridPane id="cardGrid" hgap="16.0" vgap="16.0">
+               <columnConstraints>
+                  <ColumnConstraints hgrow="ALWAYS" percentWidth="50.0" />
+                  <ColumnConstraints hgrow="ALWAYS" percentWidth="50.0" />
+               </columnConstraints>
+               <rowConstraints>
+                  <RowConstraints minHeight="140.0" prefHeight="155.0" vgrow="SOMETIMES" />
+                  <RowConstraints minHeight="140.0" prefHeight="155.0" vgrow="SOMETIMES" />
+               </rowConstraints>
                <children>
-                  <VBox fx:id="card1" focusTraversable="true" maxWidth="Infinity" prefHeight="190.0" prefWidth="0.0" styleClass="user-card" HBox.hgrow="ALWAYS">
+                  <VBox fx:id="card1" focusTraversable="true" maxWidth="Infinity" onMouseClicked="#handleApriDatiProfilo" styleClass="user-card" GridPane.columnIndex="0" GridPane.rowIndex="0">
                      <children>
-                        <Label fx:id="card1Title" styleClass="user-card-title" text="Visualizza Il mio profilo" />
-                        <Label fx:id="card1Desc" styleClass="user-card-desc" text="Username, password e altri dati." wrapText="true" />
+                        <Label fx:id="card1Title" minHeight="-Infinity" styleClass="user-card-title" text="Visualizza Il mio profilo" wrapText="true" />
+                        <Label fx:id="card1Desc" minHeight="-Infinity" styleClass="user-card-desc" text="Username, password e altri dati." wrapText="true" />
                         <Region VBox.vgrow="ALWAYS" />
                         <Label styleClass="user-card-open" text="Apri →" />
                      </children>
                   </VBox>
 
-                  <VBox fx:id="card2" focusTraversable="true" maxWidth="Infinity" prefHeight="190.0" prefWidth="0.0" styleClass="user-card" HBox.hgrow="ALWAYS">
+                  <VBox fx:id="card2" focusTraversable="true" maxWidth="Infinity" onMouseClicked="#handleApriPreferiti" styleClass="user-card" GridPane.columnIndex="1" GridPane.rowIndex="0">
                      <children>
-                        <Label fx:id="card2Title" styleClass="user-card-title" text="Visualizza I tuoi preferiti" />
-                        <Label fx:id="card2Desc" styleClass="user-card-desc" text="I ristoranti che hai salvato nella tua lista di preferiti." wrapText="true" />
+                        <Label fx:id="card2Title" minHeight="-Infinity" styleClass="user-card-title" text="Visualizza I tuoi preferiti" wrapText="true" />
+                        <Label fx:id="card2Desc" minHeight="-Infinity" styleClass="user-card-desc" text="I ristoranti che hai salvato nella tua lista di preferiti." wrapText="true" />
                         <Region VBox.vgrow="ALWAYS" />
                         <Label styleClass="user-card-open" text="Apri →" />
                      </children>
                   </VBox>
 
-                  <VBox fx:id="card3" focusTraversable="true" maxWidth="Infinity" prefHeight="190.0" prefWidth="0.0" styleClass="user-card" HBox.hgrow="ALWAYS">
+                  <VBox fx:id="card3" focusTraversable="true" maxWidth="Infinity" onMouseClicked="#handleApriRecensioni" styleClass="user-card" GridPane.columnIndex="0" GridPane.rowIndex="1">
                      <children>
-                        <Label fx:id="card3Title" styleClass="user-card-title" text="Visualizza Le tue recensioni" />
-                        <Label fx:id="card3Desc" styleClass="user-card-desc" text="Le recensioni che hai pubblicato, da modificare o eliminare." wrapText="true" />
+                        <Label fx:id="card3Title" minHeight="-Infinity" styleClass="user-card-title" text="Visualizza Le tue recensioni" wrapText="true" />
+                        <Label fx:id="card3Desc" minHeight="-Infinity" styleClass="user-card-desc" text="Le recensioni che hai pubblicato, da modificare o eliminare." wrapText="true" />
                         <Region VBox.vgrow="ALWAYS" />
                         <Label styleClass="user-card-open" text="Apri →" />
                      </children>
                   </VBox>
 
-                  <VBox fx:id="card4" focusTraversable="true" managed="false" maxWidth="Infinity" minWidth="0.0" prefHeight="190.0" prefWidth="0.0" styleClass="user-card" visible="false" HBox.hgrow="ALWAYS">
+                  <VBox fx:id="card4" focusTraversable="true" managed="false" maxWidth="Infinity" onMouseClicked="#handleApriAreaSpeciale" styleClass="user-card" visible="false" GridPane.columnIndex="1" GridPane.rowIndex="1">
                      <children>
-                        <Label fx:id="card4Title" styleClass="user-card-title" text="visualizza i tuoi ristoranti" />
-                        <Label fx:id="card4Desc" minHeight="-Infinity" styleClass="user-card-desc" text="Gestisci i tuoi locali" wrapText="true" />
+                        <Label fx:id="card4Title" minHeight="-Infinity" styleClass="user-card-title" text="Visualizza I tuoi ristoranti" wrapText="true" />
+                        <Label fx:id="card4Desc" minHeight="-Infinity" styleClass="user-card-desc" text="Gestisci i tuoi locali." wrapText="true" />
                         <Region VBox.vgrow="ALWAYS" />
                         <Label styleClass="user-card-open" text="Apri →" />
                      </children>
                   </VBox>
                </children>
-            </HBox>
+            </GridPane>
          </children>
       </VBox>
    </center>

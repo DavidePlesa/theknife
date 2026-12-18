@@ -1,13 +1,10 @@
 package theknife.client;
 
-import javafx.event.ActionEvent;
-import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.VBox;
 import theknife.common.Utente;
 
@@ -37,48 +34,7 @@ public class ProfileController {
 
     @FXML
     public void initialize() {
-        // Lega managed a visible una sola volta
         card4.managedProperty().bind(card4.visibleProperty());
-
-        // Click su card1: Il mio profilo
-        card1.setOnMouseClicked(new EventHandler<MouseEvent>() {
-            @Override
-            public void handle(MouseEvent event) {
-                apriDatiProfilo();
-            }
-        });
-
-        // Click su card2: I miei preferiti
-        card2.setOnMouseClicked(new EventHandler<MouseEvent>() {
-            @Override
-            public void handle(MouseEvent event) {
-                apriPreferiti();
-            }
-        });
-
-        // Click su card3: Le mie recensioni
-        card3.setOnMouseClicked(new EventHandler<MouseEvent>() {
-            @Override
-            public void handle(MouseEvent event) {
-                apriRecensioni();
-            }
-        });
-
-        // Click su card4: Area speciale
-        card4.setOnMouseClicked(new EventHandler<MouseEvent>() {
-            @Override
-            public void handle(MouseEvent event) {
-                apriAreaSpeciale();
-            }
-        });
-
-        // Click su Torna indietro
-        btnIndietro.setOnAction(new EventHandler<ActionEvent>() {
-            @Override
-            public void handle(ActionEvent event) {
-                tornaAllaHome();
-            }
-        });
     }
 
     public void init(Utente utente, double[] posizioneGuest) {
@@ -87,34 +43,37 @@ public class ProfileController {
 
         if (utente != null) {
             titoloNomeUtente.setText(utente.getNome());
-
-            // Sostituisci questa condizione con il tuo controllo reale (es. utente.isRistoratore() / getRuolo())
-            boolean mostraQuartaCard = false;
-            card4.setVisible(mostraQuartaCard);
+            // Controllo ruolo
+            boolean isRistoratore = utente.getRuolo() != null
+                    && utente.getRuolo().equalsIgnoreCase("RISTORATORE");
+            card4.setVisible(isRistoratore);
+        } else {
+            card4.setVisible(false);
         }
     }
 
-    private void apriDatiProfilo() {
-        System.out.println("Apri: Il mio profilo");
-        // TODO: carica la view dei dati profilo
+    @FXML
+    private void handleApriDatiProfilo() {
+        // TODO: usa GestoreRichieste.getInstance().exec(...) per caricare i dati del profilo
     }
 
-    private void apriPreferiti() {
-        System.out.println("Apri: I miei preferiti");
-        // TODO: carica la view dei preferiti
+    @FXML
+    private void handleApriPreferiti() {
+        // TODO: usa GestoreRichieste.getInstance().exec(...) per caricare i preferiti
     }
 
-    private void apriRecensioni() {
-        System.out.println("Apri: Le mie recensioni");
-        // TODO: carica la view delle recensioni
+    @FXML
+    private void handleApriRecensioni() {
+        // TODO: usa GestoreRichieste.getInstance().exec(...) per caricare le recensioni
     }
 
-    private void apriAreaSpeciale() {
-        System.out.println("Apri: Area speciale");
-        // TODO: carica la view riservata (es. gestione ristoranti)
+    @FXML
+    private void handleApriAreaSpeciale() {
+        // TODO: usa GestoreRichieste.getInstance().exec(...) per caricare i ristoranti del ristoratore
     }
 
-    private void tornaAllaHome() {
+    @FXML
+    private void handleTornaAllaHome() {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("HomeView.fxml"));
             Parent root = loader.load();
@@ -128,4 +87,3 @@ public class ProfileController {
         }
     }
 }
-
