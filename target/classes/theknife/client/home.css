@@ -69,13 +69,65 @@
     -fx-background-color: transparent;
 }
 
-#sidebarScroll .scroll-bar {
-    -fx-background-color: #1a1a1a;
+#sidebarScroll .scroll-bar:vertical,
+#sidebarScroll .scroll-bar:horizontal {
+    -fx-background-color: #161616;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+
+#sidebarScroll .scroll-bar:vertical {
+    -fx-pref-width: 8px;
+}
+
+#sidebarScroll .scroll-bar:horizontal {
+    -fx-pref-height: 8px;
+}
+
+#sidebarScroll .scroll-bar .track {
+    -fx-background-color: #161616;
+    -fx-background-insets: 0;
+    -fx-background-radius: 0;
+    -fx-border-color: transparent;
 }
 
 #sidebarScroll .scroll-bar .thumb {
-    -fx-background-color: #2a2a2a;
-    -fx-background-radius: 2px;
+    -fx-background-color: #2e2e2e;
+    -fx-background-insets: 2;
+    -fx-background-radius: 4px;
+}
+
+#sidebarScroll .scroll-bar .thumb:hover {
+    -fx-background-color: #1a3a1a;
+    -fx-border-color: #23a952;
+    -fx-border-width: 1px;
+    -fx-border-radius: 4px;
+}
+
+#sidebarScroll .scroll-bar .thumb:pressed {
+    -fx-background-color: #23a952;
+}
+
+#sidebarScroll .scroll-bar .increment-button,
+#sidebarScroll .scroll-bar .decrement-button {
+    -fx-background-color: #161616;
+    -fx-background-insets: 0;
+    -fx-padding: 2;
+}
+
+#sidebarScroll .scroll-bar .increment-arrow,
+#sidebarScroll .scroll-bar .decrement-arrow {
+    -fx-background-color: #6b7280;
+    -fx-padding: 2.5;
+}
+
+#sidebarScroll .scroll-bar .increment-button:hover .increment-arrow,
+#sidebarScroll .scroll-bar .decrement-button:hover .decrement-arrow {
+    -fx-background-color: #23a952;
+}
+
+#sidebarScroll .scroll-bar .corner {
+    -fx-background-color: #161616;
 }
 
 .accordion {
@@ -215,6 +267,67 @@
     -fx-background-color: #1a3a1a;
     -fx-text-fill: #23a952;
     -fx-font-weight: bold;
+}
+
+.combo-box-popup .list-view .scroll-bar:vertical,
+.combo-box-popup .list-view .scroll-bar:horizontal {
+    -fx-background-color: #161616;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+
+.combo-box-popup .list-view .scroll-bar:vertical {
+    -fx-pref-width: 10px;
+}
+
+.combo-box-popup .list-view .scroll-bar:horizontal {
+    -fx-pref-height: 10px;
+}
+
+.combo-box-popup .list-view .scroll-bar .track {
+    -fx-background-color: #161616;
+    -fx-background-insets: 0;
+    -fx-background-radius: 0;
+    -fx-border-color: transparent;
+}
+
+.combo-box-popup .list-view .scroll-bar .thumb {
+    -fx-background-color: #2e2e2e;
+    -fx-background-insets: 2;
+    -fx-background-radius: 5px;
+}
+
+.combo-box-popup .list-view .scroll-bar .thumb:hover {
+    -fx-background-color: #1a3a1a;
+    -fx-border-color: #23a952;
+    -fx-border-width: 1px;
+    -fx-border-radius: 5px;
+}
+
+.combo-box-popup .list-view .scroll-bar .thumb:pressed {
+    -fx-background-color: #23a952;
+}
+
+.combo-box-popup .list-view .scroll-bar .increment-button,
+.combo-box-popup .list-view .scroll-bar .decrement-button {
+    -fx-background-color: #161616;
+    -fx-background-insets: 0;
+    -fx-padding: 2;
+}
+
+.combo-box-popup .list-view .scroll-bar .increment-arrow,
+.combo-box-popup .list-view .scroll-bar .decrement-arrow {
+    -fx-background-color: #6b7280;
+    -fx-padding: 3;
+}
+
+.combo-box-popup .list-view .scroll-bar .increment-button:hover .increment-arrow,
+.combo-box-popup .list-view .scroll-bar .decrement-button:hover .decrement-arrow {
+    -fx-background-color: #23a952;
+}
+
+.combo-box-popup .list-view .scroll-bar .corner {
+    -fx-background-color: #161616;
 }
 
 .check-box {
@@ -366,6 +479,67 @@
 
 #gridScroll .viewport {
     -fx-background-color: transparent;
+}
+
+#gridScroll .scroll-bar:vertical,
+#gridScroll .scroll-bar:horizontal {
+    -fx-background-color: #161616;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+
+#gridScroll .scroll-bar:vertical {
+    -fx-pref-width: 10px;
+}
+
+#gridScroll .scroll-bar:horizontal {
+    -fx-pref-height: 10px;
+}
+
+#gridScroll .scroll-bar .track {
+    -fx-background-color: #161616;
+    -fx-background-insets: 0;
+    -fx-background-radius: 0;
+    -fx-border-color: transparent;
+}
+
+#gridScroll .scroll-bar .thumb {
+    -fx-background-color: #2e2e2e;
+    -fx-background-insets: 2;
+    -fx-background-radius: 5px;
+}
+
+#gridScroll .scroll-bar .thumb:hover {
+    -fx-background-color: #1a3a1a;
+    -fx-border-color: #23a952;
+    -fx-border-width: 1px;
+    -fx-border-radius: 5px;
+}
+
+#gridScroll .scroll-bar .thumb:pressed {
+    -fx-background-color: #23a952;
+}
+
+#gridScroll .scroll-bar .increment-button,
+#gridScroll .scroll-bar .decrement-button {
+    -fx-background-color: #161616;
+    -fx-background-insets: 0;
+    -fx-padding: 2;
+}
+
+#gridScroll .scroll-bar .increment-arrow,
+#gridScroll .scroll-bar .decrement-arrow {
+    -fx-background-color: #6b7280;
+    -fx-padding: 3;
+}
+
+#gridScroll .scroll-bar .increment-button:hover .increment-arrow,
+#gridScroll .scroll-bar .decrement-button:hover .decrement-arrow {
+    -fx-background-color: #23a952;
+}
+
+#gridScroll .scroll-bar .corner {
+    -fx-background-color: #161616;
 }
 
 #footerBox {
