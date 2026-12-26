@@ -126,9 +126,7 @@ public class TheKnifeServiceImpl extends UnicastRemoteObject implements TheKnife
             }
             return ristoranteDAO.cerca(filtroCitta, cucina, fasciaPrezzo, delivery, prenotazione,
                     stelleMin, lat, lon, raggioKm, pagina);
-        } catch (SQLException |
-
-                IOException e) {
+        } catch (SQLException | IOException e) {
             throw errore("Errore durante la ricerca", e);
         }
     }

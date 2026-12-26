@@ -24,6 +24,7 @@ public class Ristorante implements Serializable {
     private boolean delivery;
     private boolean booking;
     private String tipoCucina;
+    private int totaleRisultati;
 
     public Ristorante(int id, String nome, int idProprietario,
             String location, String address,
@@ -133,6 +134,14 @@ public class Ristorante implements Serializable {
 
     public String getTipoCucina() {
         return tipoCucina;
+    }
+
+    public int getTotaleRisultati() {
+        return totaleRisultati;
+    }
+
+    public void setTotaleRisultati(int totaleRisultati) {
+        this.totaleRisultati = totaleRisultati;
     }
 
     // Alias per compatibilità col codice esistente

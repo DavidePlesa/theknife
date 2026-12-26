@@ -1,31 +1,25 @@
-/* =========================================================
-   The Knife - Dark Theme (coerente con la schermata Home)
-   ========================================================= */
-
 .root-pane {
     -fx-background-color: #121212;
-    -fx-font-family: "Segoe UI", "Inter", "Helvetica Neue", sans-serif;
+    -fx-font-family: "System";
 }
 
-/* Top Bar */
 .top-bar {
-    -fx-background-color: #181818;
-    -fx-border-color: transparent transparent #2a2a2a transparent;
-    -fx-border-width: 1px;
+    -fx-background-color: #1a1a1a;
+    -fx-border-color: #2a2a2a;
+    -fx-border-width: 0 0 1 0;
 }
 
 .brand-title {
     -fx-text-fill: #ffffff;
-    -fx-font-size: 16px;
+    -fx-font-size: 15px;
     -fx-font-weight: bold;
 }
 
 .user-label {
-    -fx-text-fill: #a0a0a0;
+    -fx-text-fill: #cccccc;
     -fx-font-size: 13px;
 }
 
-/* ScrollPane */
 .main-scroll {
     -fx-background-color: transparent;
     -fx-background: #121212;
@@ -40,148 +34,127 @@
     -fx-background-color: #121212;
 }
 
-/* Card (stesso stile delle card in TheKnife - Home) */
 .card {
-    -fx-background-color: #1e1e1e;
-    -fx-background-radius: 10px;
-    -fx-border-color: #303030;
-    -fx-border-radius: 10px;
-    -fx-border-width: 1px;
+    -fx-background-color: #1c1c1c;
+    -fx-background-radius: 10;
+    -fx-border-color: #2a2a2a;
+    -fx-border-width: 1;
+    -fx-border-radius: 10;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.45), 10, 0, 0, 3);
 }
 
-/* Titoli e testi principali */
 .restaurant-title {
-    -fx-text-fill: #ffffff;
-    -fx-font-size: 26px;
+    -fx-text-fill: #f0fdf4;
+    -fx-font-size: 20px;
     -fx-font-weight: bold;
 }
 
 .section-title {
-    -fx-text-fill: #8c8c8c;
-    -fx-font-size: 11px;
+    -fx-text-fill: #555555;
+    -fx-font-size: 10px;
     -fx-font-weight: bold;
-    -fx-letter-spacing: 0.5px;
     -fx-padding: 0 0 4 0;
 }
 
 .cuisine-text {
-    -fx-text-fill: #8fa8d6;
-    -fx-font-size: 14px;
-    -fx-font-weight: normal;
+    -fx-text-fill: #a89dc9;
+    -fx-font-size: 12px;
 }
 
 .meta-text {
-    -fx-text-fill: #b0b0b0;
-    -fx-font-size: 14px;
+    -fx-text-fill: #a1a1aa;
+    -fx-font-size: 12px;
 }
 
 .meta-dot {
-    -fx-text-fill: #666666;
-    -fx-font-size: 14px;
+    -fx-text-fill: #555555;
+    -fx-font-size: 12px;
 }
 
-/* Badge Media Voti (bordo e testo verde come "Mostrati 10 ristoranti") */
 .rating-badge {
-    -fx-text-fill: #2ecc71;
-    -fx-font-size: 14px;
+    -fx-text-fill: #23a952;
+    -fx-font-size: 11px;
     -fx-font-weight: bold;
-    -fx-background-color: rgba(46, 204, 113, 0.12);
-    -fx-background-radius: 16px;
-    -fx-border-color: #2ecc71;
-    -fx-border-radius: 16px;
+    -fx-background-color: #0d1f0f;
+    -fx-background-radius: 20px;
+    -fx-border-color: #23a952;
     -fx-border-width: 1px;
-    -fx-padding: 5px 14px;
+    -fx-border-radius: 20px;
+    -fx-padding: 2 8 2 8;
 }
 
-/* Dettagli */
 .detail-label {
-    -fx-text-fill: #9a9a9a;
-    -fx-font-size: 13px;
-    -fx-font-weight: bold;
+    -fx-text-fill: #9ca3af;
+    -fx-font-size: 12px;
 }
 
 .detail-value {
-    -fx-text-fill: #e8e8e8;
-    -fx-font-size: 13px;
+    -fx-text-fill: #e5e7eb;
+    -fx-font-size: 12px;
 }
 
 .detail-value-accent {
-    -fx-text-fill: #2ecc71;
-    -fx-font-size: 13px;
+    -fx-text-fill: #23a952;
+    -fx-font-size: 12px;
     -fx-font-weight: bold;
 }
 
 .detail-link {
-    -fx-text-fill: #2ecc71;
-    -fx-font-size: 13px;
+    -fx-text-fill: #23a952;
+    -fx-font-size: 12px;
     -fx-underline: true;
     -fx-cursor: hand;
 }
 
 .description-text {
-    -fx-text-fill: #d6d6d6;
-    -fx-font-size: 14px;
-}
-
-/* Pulsanti */
-.btn-primary {
-    -fx-background-color: #2ecc71;
-    -fx-text-fill: #0d1f14;
-    -fx-font-size: 13px;
-    -fx-font-weight: bold;
-    -fx-background-radius: 6px;
-    -fx-padding: 10px 20px;
-    -fx-cursor: hand;
-}
-
-.btn-primary:hover {
-    -fx-background-color: #36de7d;
+    -fx-text-fill: #e5e7eb;
+    -fx-font-size: 12px;
 }
 
 .btn-secondary {
     -fx-background-color: #1e1e1e;
-    -fx-text-fill: #e8e8e8;
-    -fx-font-size: 13px;
+    -fx-text-fill: #9ca3af;
+    -fx-font-size: 12px;
     -fx-font-weight: bold;
-    -fx-background-radius: 6px;
-    -fx-border-color: #3d3d3d;
-    -fx-border-radius: 6px;
+    -fx-border-color: #333333;
     -fx-border-width: 1px;
-    -fx-padding: 9px 18px;
+    -fx-border-radius: 5px;
+    -fx-background-radius: 5px;
+    -fx-padding: 7 14 7 14;
     -fx-cursor: hand;
 }
 
 .btn-secondary:hover {
-    -fx-background-color: #2a2a2a;
-    -fx-border-color: #555555;
+    -fx-border-color: #23a952;
+    -fx-text-fill: #23a952;
 }
 
-.btn-back {
-    -fx-background-color: transparent;
-    -fx-text-fill: #2ecc71;
-    -fx-font-size: 13px;
-    -fx-font-weight: bold;
-    -fx-border-color: #2ecc71;
-    -fx-border-radius: 16px;
-    -fx-border-width: 1px;
-    -fx-background-radius: 16px;
-    -fx-padding: 5px 14px;
+.btn-back,
+#btnIndietro {
+    -fx-text-fill: #23a952;
+    -fx-background-color: rgba(255, 255, 255, 0.05);
+    -fx-border-color: #23a952;
+    -fx-border-radius: 5;
+    -fx-background-radius: 5;
+    -fx-padding: 6 14 6 14;
+    -fx-font-size: 12px;
     -fx-cursor: hand;
 }
 
-.btn-back:hover {
-    -fx-background-color: rgba(46, 204, 113, 0.15);
+.btn-back:hover,
+#btnIndietro:hover {
+    -fx-background-color: #23a955;
+    -fx-text-fill: white;
 }
 
-/* Scrollbar minimale scura */
 .scroll-bar:vertical {
     -fx-background-color: transparent;
     -fx-pref-width: 8px;
 }
 
 .scroll-bar:vertical .thumb {
-    -fx-background-color: #333333;
-    -fx-background-radius: 4px;
+    -fx-background-color: #2a2a2a;
+    -fx-background-radius: 2px;
 }
 
 .scroll-bar:vertical .track {

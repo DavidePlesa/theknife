@@ -1,12 +1,8 @@
-/* ── ROOT ── */
 .root {
     -fx-background-color: #121212;
     -fx-font-family: "System";
 }
 
-/* ============================================
-   TOPBAR
-   ============================================ */
 #topbar {
     -fx-background-color: #1a1a1a;
     -fx-border-color: #2a2a2a;
@@ -39,9 +35,6 @@
     -fx-font-size: 13px;
 }
 
-/* ============================================
-   SIDEBAR
-   ============================================ */
 #sidebar {
     -fx-background-color: #1a1a1a;
     -fx-border-color: #2a2a2a;
@@ -66,7 +59,6 @@
     -fx-border-width: 1 0 0 0;
 }
 
-/* ── SCROLLPANE SIDEBAR ── */
 #sidebarScroll {
     -fx-background-color: transparent;
     -fx-background: #1a1a1a;
@@ -86,7 +78,6 @@
     -fx-background-radius: 2px;
 }
 
-/* ── ACCORDION & TITLED PANE ── */
 .accordion {
     -fx-background-color: #1a1a1a;
 }
@@ -97,7 +88,6 @@
     -fx-animated: false;
 }
 
-/* Specificità alta per sovrascrivere Modena */
 .accordion > .titled-pane > .title {
     -fx-background-color: #1a1a1a;
     -fx-padding: 7 14 7 14;
@@ -111,7 +101,6 @@
     -fx-background-color: #222222;
 }
 
-/* Fix per il testo interno al titolo */
 .accordion > .titled-pane > .title > .text {
     -fx-fill: #9ca3af;
 }
@@ -131,7 +120,6 @@
     -fx-border-width: 0 0 1 0;
 }
 
-/* ── LISTVIEW ── */
 .list-view {
     -fx-background-color: #1e1e1e;
     -fx-border-color: #2a2a2a;
@@ -157,7 +145,6 @@
     -fx-font-weight: bold;
 }
 
-/* ── COMBOBOX (Bianca con bordi rotondi) ── */
 .combo-box {
     -fx-background-color: #1e1e1e;
     -fx-border-color: #2a2a2a;
@@ -178,7 +165,6 @@
     -fx-border-width: 1.5px;
 }
 
-/* Casella di testo interna (testo chiaro su sfondo scuro, come lo spinner) */
 .combo-box .text-field {
     -fx-background-color: #1e1e1e;
     -fx-background-insets: 0;
@@ -194,7 +180,6 @@
     -fx-background-color: #1e1e1e;
 }
 
-/* Pulsante della freccetta a destra */
 .combo-box .arrow-button {
     -fx-background-color: #2a2a2a;
 }
@@ -207,7 +192,6 @@
     -fx-background-color: #9ca3af;
 }
 
-/* Menu a tendina (Popup) dei risultati, coerente con lo stile scuro */
 .combo-box-popup .list-view {
     -fx-background-color: #1e1e1e;
     -fx-border-color: #2a2a2a;
@@ -232,7 +216,7 @@
     -fx-text-fill: #23a952;
     -fx-font-weight: bold;
 }
-/* ── CHECKBOX ── */
+
 .check-box {
     -fx-text-fill: #9ca3af;
     -fx-font-size: 12px;
@@ -259,7 +243,6 @@
     -fx-background-color: #121212;
 }
 
-/* ── SPINNER ── */
 .spinner {
     -fx-background-color: #1e1e1e;
     -fx-border-color: #2a2a2a;
@@ -289,7 +272,6 @@
     -fx-background-color: #9ca3af;
 }
 
-/* ── RAGGIO ── */
 #raggioBox {
     -fx-padding: 10 14 6 14;
 }
@@ -306,7 +288,6 @@
     -fx-font-weight: bold;
 }
 
-/* ── SLIDER ── */
 .slider .track {
     -fx-background-color: #a4a4a4;
     -fx-pref-height: 4px;
@@ -330,7 +311,6 @@
     -fx-background-color: #1a3a1a;
 }
 
-/* ── LOGOUT ── */
 #btnLogout {
     -fx-background-color: transparent;
     -fx-text-fill: #f87171;
@@ -348,9 +328,6 @@
     -fx-text-fill: #fca5a5;
 }
 
-/* ============================================
-   CENTER
-   ============================================ */
 #centerPane {
     -fx-background-color: #121212;
     -fx-padding: 18 20 0 20;
@@ -381,7 +358,6 @@
     -fx-font-weight: bold;
 }
 
-/* ── GRID SCROLLPANE ── */
 #gridScroll {
     -fx-background-color: transparent;
     -fx-background: transparent;
@@ -392,7 +368,6 @@
     -fx-background-color: transparent;
 }
 
-/* ── FOOTER ── */
 #footerBox {
     -fx-padding: 8 0 10 0;
     -fx-spacing: 8;

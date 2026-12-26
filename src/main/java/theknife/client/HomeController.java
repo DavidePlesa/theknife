@@ -154,7 +154,8 @@ public class HomeController {
                 }
                 aggiornandoCucina = false;
 
-                if (!filtro.isEmpty() && !filtro.equals("tutte") && comboCucina.getEditor().isFocused() && !filtrate.isEmpty()) {
+                if (!filtro.isEmpty() && !filtro.equals("tutte")
+                        && comboCucina.getEditor().isFocused() && !filtrate.isEmpty()) {
                     comboCucina.show();
                 } else {
                     comboCucina.hide();
@@ -169,6 +170,7 @@ public class HomeController {
     @FXML
     private void handleCerca() {
         paginaCorrente = 1;
+        labelRisultati.setText("Ricerca in corso...");
         caricaRistoranti();
     }
 
@@ -262,7 +264,6 @@ public class HomeController {
         final int pagina = paginaCorrente;
         final int idRichiesta = ++numeroRichiesta;
 
-        labelRisultati.setText("Ricerca in corso...");
         btnPrev.setDisable(true);
         btnNext.setDisable(true);
 
@@ -329,18 +330,14 @@ public class HomeController {
             }
         }
 
-        labelRisultati.setText("Mostrati " + ristoranti.size() + " ristoranti");
-        btnNext.setDisable(ristoranti.size() < PAGE_SIZE);
+        int totale = ristoranti.get(0).getTotaleRisultati();
+        labelRisultati.setText("Trovati " + totale + " ristoranti");
+        btnNext.setDisable(paginaCorrente * PAGE_SIZE >= totale);
     }
 
     public void apriDettaglio(Ristorante ristorante) {
-        /* 
-            if (ristorante == null || gridPane.getScene() == null) {
-                return;
-            }
-        */
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("RestourantDetailView.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("RestaurantDetailView.fxml"));
             Parent root = loader.load();
             RestaurantDetailController controller = loader.getController();
             controller.init(ristorante, utente, gridPane.getScene().getRoot());
@@ -372,7 +369,7 @@ public class HomeController {
         }
     }
 
-     @FXML
+    @FXML
     private void handleApriProfilo() {
         if (utente == null) {
             return;
@@ -391,5 +388,4 @@ public class HomeController {
             e.printStackTrace();
         }
     }
-	
 }

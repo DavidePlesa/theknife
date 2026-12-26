@@ -13,12 +13,10 @@ public class RistoranteDAO {
 
     private DBManager dbManager;
 
-    static final String CUCINE_AGG = """
-            (SELECT string_agg(t.nome, ', ' ORDER BY t.nome)
-               FROM ristorante_cucina rc
-               JOIN tipicucina t ON t.id = rc.id_cucina
-              WHERE rc.id_ristorante = r.id) AS tipo_cucina
-            """;
+    static final String CUCINE_AGG = "(SELECT string_agg(t.nome, ', ' ORDER BY t.nome) "
+            + "FROM ristorante_cucina rc "
+            + "JOIN tipicucina t ON t.id = rc.id_cucina "
+            + "WHERE rc.id_ristorante = r.id) AS tipo_cucina ";
 
     private static final String DISTANZA_UTENTE = "sqrt(power((l.latitudine - ?) * 111.0, 2) "
             + "+ power((l.longitudine - ?) * 111.0, 2))";
@@ -56,7 +54,10 @@ public class RistoranteDAO {
 
     public List<String> elencoFascePrezzo() throws SQLException {
         List<String> fascePrezzo = new ArrayList<>();
-        String query = "SELECT DISTINCT TRIM(prezzo) AS fascia FROM ristoranti WHERE prezzo IS NOT NULL ORDER BY LENGTH(TRIM(prezzo)) ASC";
+        String query = "SELECT TRIM(prezzo) AS fascia FROM ristoranti "
+                + "WHERE prezzo IS NOT NULL "
+                + "GROUP BY TRIM(prezzo) "
+                + "ORDER BY LENGTH(TRIM(prezzo))";
 
         try (Connection conn = dbManager.getConnection();
                 PreparedStatement pstmt = conn.prepareStatement(query);
@@ -74,7 +75,7 @@ public class RistoranteDAO {
 
         List<Ristorante> lista = new ArrayList<>();
         int pageSize = 10;
-        int offset = (pagina - 1) * pageSize;
+        int daSaltare = (pagina - 1) * pageSize;
 
         boolean hasCitta = citta != null && !citta.isBlank();
         boolean hasCucina = cucina != null && !cucina.isBlank();
@@ -82,32 +83,29 @@ public class RistoranteDAO {
         boolean perDistanza = !hasCitta && lat != null && lon != null && raggioKm != null;
 
         StringBuilder query = new StringBuilder();
-        if (hasCitta)
-            query.append("WITH posizione_citta AS (SELECT AVG(latitudine) AS lat, AVG(longitudine) AS lon "
-                    + "FROM luoghi WHERE starts_with(LOWER(location), LOWER(?))) ");
         query.append("SELECT r.*, l.location, l.address, l.latitudine, l.longitudine, ")
                 .append(CUCINE_AGG)
                 .append("FROM ristorantitheknife r ")
                 .append("JOIN luoghi l ON l.id = r.id_luogo ");
-        if (hasCitta)
-            query.append("CROSS JOIN posizione_citta pc ");
+        // posizione media della città, serve solo per la ricerca nel raggio
+        if (raggioCitta)
+            query.append(", (SELECT AVG(latitudine) AS lat, AVG(longitudine) AS lon "
+                    + "FROM luoghi WHERE location ILIKE ?) AS pc ");
         query.append("WHERE 1=1 ");
         if (perDistanza)
             query.append("AND ").append(DISTANZA_UTENTE).append(" <= ? ");
         if (hasCitta) {
-            query.append("AND (starts_with(LOWER(l.location), LOWER(?)) ");
+            query.append("AND (l.location ILIKE ? ");
             if (raggioCitta)
                 query.append("OR ").append(DISTANZA_DA_CITTA).append(" <= ? ");
             query.append(") ");
         }
         if (hasCucina)
-            query.append("""
-                    AND EXISTS (SELECT 1
-                                  FROM ristorante_cucina rc
-                                  JOIN tipicucina t ON t.id = rc.id_cucina
-                                 WHERE rc.id_ristorante = r.id
-                                   AND LOWER(t.nome) = LOWER(?))\s
-                    """);
+            query.append("AND EXISTS (SELECT 1 "
+                    + "FROM ristorante_cucina rc "
+                    + "JOIN tipicucina t ON t.id = rc.id_cucina "
+                    + "WHERE rc.id_ristorante = r.id "
+                    + "AND t.nome ILIKE ?) ");
         if (fasciaPrezzo != null)
             query.append("AND char_length(r.price) = ? ");
         if (delivery != null)
@@ -118,25 +116,24 @@ public class RistoranteDAO {
             query.append("AND (SELECT AVG(voto) FROM recensioni WHERE id_ristorante = r.id) >= ? ");
 
         if (perDistanza)
-            query.append("ORDER BY ").append(DISTANZA_UTENTE).append(", r.id ");
+            query.append("ORDER BY ").append(DISTANZA_UTENTE).append(", r.id");
         else if (raggioCitta)
-            query.append("ORDER BY ").append(DISTANZA_DA_CITTA).append(", r.id ");
+            query.append("ORDER BY ").append(DISTANZA_DA_CITTA).append(", r.id");
         else
-            query.append("ORDER BY r.id ");
-        query.append("LIMIT ? OFFSET ?");
+            query.append("ORDER BY r.id");
 
         try (Connection conn = dbManager.getConnection();
                 PreparedStatement pstmt = conn.prepareStatement(query.toString())) {
             int i = 1;
-            if (hasCitta)
-                pstmt.setString(i++, citta.trim());
+            if (raggioCitta)
+                pstmt.setString(i++, citta.trim() + "%");
             if (perDistanza) {
                 pstmt.setDouble(i++, lat);
                 pstmt.setDouble(i++, lon);
                 pstmt.setInt(i++, raggioKm);
             }
             if (hasCitta) {
-                pstmt.setString(i++, citta.trim());
+                pstmt.setString(i++, citta.trim() + "%");
                 if (raggioCitta)
                     pstmt.setInt(i++, raggioKm);
             }
@@ -154,12 +151,17 @@ public class RistoranteDAO {
                 pstmt.setDouble(i++, lat);
                 pstmt.setDouble(i++, lon);
             }
-            pstmt.setInt(i++, pageSize);
-            pstmt.setInt(i, offset);
 
             try (ResultSet rs = pstmt.executeQuery()) {
-                while (rs.next())
-                    lista.add(mapRistoranteCompatto(rs));
+                // conto tutte le righe, ma tengo solo quelle della pagina richiesta
+                int totale = 0;
+                while (rs.next()) {
+                    if (totale >= daSaltare && lista.size() < pageSize)
+                        lista.add(mapRistoranteCompatto(rs));
+                    totale++;
+                }
+                for (Ristorante r : lista)
+                    r.setTotaleRisultati(totale);
             }
         }
         return lista;

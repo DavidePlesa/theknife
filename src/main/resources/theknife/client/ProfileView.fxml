@@ -54,7 +54,7 @@
                <children>
                   <VBox fx:id="card1" focusTraversable="true" maxWidth="Infinity" onMouseClicked="#handleApriDatiProfilo" styleClass="user-card" GridPane.columnIndex="0" GridPane.rowIndex="0">
                      <children>
-                        <Label fx:id="card1Title" minHeight="-Infinity" styleClass="user-card-title" text="Visualizza Il mio profilo" wrapText="true" />
+                        <Label fx:id="card1Title" minHeight="-Infinity" styleClass="user-card-title" text="Visualizza Il tuo profilo" wrapText="true" />
                         <Label fx:id="card1Desc" minHeight="-Infinity" styleClass="user-card-desc" text="Username, password e altri dati." wrapText="true" />
                         <Region VBox.vgrow="ALWAYS" />
                         <Label styleClass="user-card-open" text="Apri →" />

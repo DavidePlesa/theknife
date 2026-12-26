@@ -192,8 +192,7 @@
                            <children>
                               <Button fx:id="btnVediRecensioni" mnemonicParsing="false" onAction="#handleVediRecensioni" styleClass="btn-secondary" text="VEDI RECENSIONI" />
                               <Button fx:id="btnScriviRecensione" mnemonicParsing="false" onAction="#handleScriviRecensione" styleClass="btn-secondary" text="SCRIVI RECENSIONE" />
-                              <Region HBox.hgrow="ALWAYS" />
-                              <Button fx:id="btnPreferiti" mnemonicParsing="false" onAction="#handlePreferiti" styleClass="btn-primary" text="AGGIUNGI AI PREFERITI" />
+                              <Button fx:id="btnPreferiti" mnemonicParsing="false" onAction="#handlePreferiti" styleClass="btn-secondary" text="AGGIUNGI AI PREFERITI" />
                            </children>
                         </HBox>
 

@@ -1,16 +1,13 @@
-/* Sfondo scuro per tutta l'applicazione */
 .root {
     -fx-background-color: #121212;
 }
 
-/* Stile delle Label (Testi) */
 .label {
     -fx-text-fill: #4da046 !important;
      -fx-font-size: 28px;
     -fx-font-weight: bold;
 }
 
-/* Stile dei Text Fields e Password Fields */
 .text-input, .text-field {
     -fx-background-color: #1e1e1e !important;
     -fx-text-fill: white !important;
@@ -19,33 +16,27 @@
     -fx-background-radius: 5 !important;
 }
 
-/* Click / Focus dei Text Fields */
 .text-field:focused, .text-input:focused {
     -fx-border-color: #74c34a !important;
     -fx-background-color: #1e1e1e !important;
 }
 
-/* Colore del testo suggerito (placeholder) */
 .text-field, .text-input {
     -fx-prompt-text-fill: #666666 !important;
 }
 
-/* --- LABEL ERRORE --- */
 .error-label {
     -fx-text-fill: #e53935 !important;
     -fx-font-size: 12px;
-    -fx-font-weight: normal !important; /* sovrascrive .label che mette bold */
+    -fx-font-weight: normal !important;
 }
 
-/* --- BOTTONE ACCEDI --- */
 #btnAccedi {
     -fx-background-color: #23a952 !important;
     -fx-text-fill: #121212 !important;
     -fx-font-weight: bold !important;
     -fx-background-radius: 5 !important;
     -fx-padding: 10 !important;
-    
-    /* Larghezza fissa identica per entrambi */
     -fx-pref-width: 160px !important; 
 }
 
@@ -54,7 +45,6 @@
     -fx-cursor: hand !important;
 }
 
-/* --- BOTTONE GUEST --- */
 #btnAccediGuest {
     -fx-text-fill: #23a952 !important; 
     -fx-background-color: rgba(255, 255, 255, 0.05) !important; 
@@ -62,8 +52,6 @@
     -fx-border-radius: 5 !important;
     -fx-background-radius: 5 !important;
     -fx-padding: 10 !important; 
-    
-    /* Stessa identica larghezza per farli simmetrici e non far tagliare il testo */
     -fx-pref-width: 160px !important; 
 }
     
@@ -73,9 +61,8 @@
     -fx-cursor: hand !important;
 }
 
-/* stile al link specifico usando l'ID (#) */
 #linkRegistrati {
-    -fx-underline: true !important; /* Forza la sottolineatura */
+    -fx-underline: true !important;
     -fx-font-weight: bold;
 }
 
