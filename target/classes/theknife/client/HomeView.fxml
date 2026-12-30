@@ -128,10 +128,10 @@
             <!-- Raggio di ricerca -->
             <VBox fx:id="raggioBox" spacing="6.0">
                <children>
-                  <HBox alignment="CENTER_LEFT">
+                  <HBox alignment="CENTER_LEFT" spacing="4.0">
                      <children>
-                        <Label fx:id="raggioLabel" text="Raggio di ricerca: " HBox.hgrow="ALWAYS" />
-                        <Label fx:id="raggioValore" text="30 km" />
+                        <Label fx:id="raggioLabel" maxWidth="Infinity" text="Raggio:" HBox.hgrow="ALWAYS" />
+                        <Label fx:id="raggioValore" minWidth="-Infinity" text="30 km" />
                      </children>
                   </HBox>
                   <Slider fx:id="sliderRaggio" blockIncrement="5.0" max="150.0" min="5.0" value="30.0" />

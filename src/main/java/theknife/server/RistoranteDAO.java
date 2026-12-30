@@ -157,7 +157,7 @@ public class RistoranteDAO {
                 int totale = 0;
                 while (rs.next()) {
                     if (totale >= daSaltare && lista.size() < pageSize)
-                        lista.add(mapRistoranteCompatto(rs));
+                        lista.add(mapRistoranteCompleto(rs));
                     totale++;
                 }
                 for (Ristorante r : lista)
@@ -177,6 +177,28 @@ public class RistoranteDAO {
                 rs.getDouble("latitudine"),
                 rs.getDouble("longitudine"),
                 rs.getString("price"),
+                rs.getBoolean("delivery"),
+                rs.getBoolean("booking"),
+                rs.getString("tipo_cucina"));
+    }
+
+    private Ristorante mapRistoranteCompleto(ResultSet rs) throws SQLException {
+        return new Ristorante(
+                rs.getInt("id"),
+                rs.getString("nome"),
+                rs.getInt("id_proprietario"),
+                rs.getString("location"),
+                rs.getString("address"),
+                rs.getDouble("latitudine"),
+                rs.getDouble("longitudine"),
+                rs.getString("price"),
+                rs.getString("phone_number"),
+                rs.getString("url"),
+                rs.getString("website_url"),
+                rs.getString("award"),
+                rs.getBoolean("green_star"),
+                rs.getString("facilities_and_services"),
+                rs.getString("description"),
                 rs.getBoolean("delivery"),
                 rs.getBoolean("booking"),
                 rs.getString("tipo_cucina"));
